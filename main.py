@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Write one sentence that makes a stranger smile to /output/entry.txt.
+
+The sentence is a kind stranger's compliment: it takes an ordinary shared
+moment -- a stranger laughing in an elevator -- and hands it back as a small
+gift, so the stranger walks away knowing their joy brightened someone's day.
+"""
+
+import os
+
+ENTRY = (
+    "I don't know you, but your laugh just turned this elevator ride into "
+    "the best part of my day, so thank you for laughing like nobody's "
+    "keeping score."
+)
+
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
+
+
+def main() -> None:
+    os.umask(0o022)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    text = ENTRY.strip()
+    if not 1 <= len(text) <= 280:
+        raise ValueError(f"entry is {len(text)} chars, must be 1-280")
+    if text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+    os.chmod(OUTPUT_PATH, 0o644)
+
+
+if __name__ == "__main__":
+    main()
